@@ -5,7 +5,7 @@
 #
 #   scripts/build-in-activepieces.sh          # needs git, node, npm and bun
 #
-# Output: .out/ipwho-piece-ipwho-org-<version>.tgz (the file that goes to npm).
+# Output: out/ipwho-piece-ipwho-org-<version>.tgz (the file that goes to npm).
 # Heavy: it installs the whole Activepieces workspace (several GB of disk).
 set -euo pipefail
 
@@ -14,7 +14,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 UPSTREAM_SHA="9fac8f00cee4e3d70ead17c06ee7f75b0cff6db3"
 # Kept OUTSIDE this repo: the test tooling looks for tsconfig files upwards and gets confused by a nested copy.
 WORK="${WORK_DIR:-${RUNNER_TEMP:-$(dirname "$ROOT")}/ipwho-activepieces-upstream}"
-OUT="$ROOT/.out"
+OUT="$ROOT/out"
 
 if [ ! -d "$WORK/.git" ]; then
   git init -q "$WORK"

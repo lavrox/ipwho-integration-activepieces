@@ -29,7 +29,7 @@ API reference: https://www.ipwho.org/docs
 
 ## Building from source
 
-A piece cannot be built on its own: it depends on the Activepieces framework packages, and the published file has them inlined. `scripts/build-in-activepieces.sh` fetches a pinned Activepieces commit, drops this piece into it, then builds, lints, tests and bundles it, and writes the npm package to `.out/`. It needs git, node, npm and bun, and installs the whole Activepieces workspace (several GB of disk). CI runs the same script on every pull request and keeps the package as a build artifact.
+A piece cannot be built on its own: it depends on the Activepieces framework packages, and the published file has them inlined. `scripts/build-in-activepieces.sh` fetches a pinned Activepieces commit, drops this piece into it, then builds, lints, tests and bundles it, and writes the npm package to `out/`. It needs git, node, npm and bun, and installs the whole Activepieces workspace (several GB of disk). CI runs the same script on every pull request and keeps the package as a build artifact.
 
 The config files (`tsconfig*.json`, `.eslintrc.json`, `vitest.config.ts`) point at paths inside the Activepieces repository, so they only work after the script has copied them there.
 
