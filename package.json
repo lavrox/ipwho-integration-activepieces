@@ -1,0 +1,41 @@
+{
+  "name": "@ipwho/piece-ipwho-org",
+  "version": "0.1.0",
+  "description": "Activepieces piece for IPWho.org: look up the location, timezone, currency and network of IPv4 and IPv6 addresses.",
+  "license": "MIT",
+  "homepage": "https://github.com/lavrox/ipwho-integration-activepieces#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lavrox/ipwho-integration-activepieces.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lavrox/ipwho-integration-activepieces/issues"
+  },
+  "keywords": [
+    "activepieces",
+    "activepieces-piece",
+    "ipwho",
+    "ip-geolocation",
+    "geoip",
+    "ip-lookup"
+  ],
+  "type": "commonjs",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "dependencies": {
+    "@activepieces/pieces-common": "workspace:*",
+    "@activepieces/pieces-framework": "workspace:*",
+    "@activepieces/core-piece-types": "workspace:*",
+    "@activepieces/core-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "tslib": "^2.3.0",
+    "vitest": "5.0.5"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'",
+    "test": "vitest run"
+  }
+}
