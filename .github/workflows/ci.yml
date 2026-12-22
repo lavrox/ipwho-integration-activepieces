@@ -1,0 +1,26 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Build, lint, test and bundle inside Activepieces (no publish)
+        run: scripts/build-in-activepieces.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: .out/*.tgz
+          if-no-files-found: error
