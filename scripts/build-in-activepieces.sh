@@ -12,7 +12,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # Activepieces main when this piece was written. Raise it on purpose, then re-run.
 UPSTREAM_SHA="9fac8f00cee4e3d70ead17c06ee7f75b0cff6db3"
-WORK="${WORK_DIR:-$ROOT/.upstream}"
+# Kept OUTSIDE this repo: the test tooling looks for tsconfig files upwards and gets confused by a nested copy.
+WORK="${WORK_DIR:-${RUNNER_TEMP:-$(dirname "$ROOT")}/ipwho-activepieces-upstream}"
 OUT="$ROOT/.out"
 
 if [ ! -d "$WORK/.git" ]; then
