@@ -16,7 +16,7 @@ function collectIps(items: unknown): string[] {
   if (items === null || items === undefined) {
     return [];
   }
-  throw new Error('Each IP address must be text, for example 8.8.8.8. Check the list you passed in.');
+  throw new Error('Each IP address must be text, for example 76.102.11.203. Check the list you passed in.');
 }
 
 export const bulkLookup = createAction({

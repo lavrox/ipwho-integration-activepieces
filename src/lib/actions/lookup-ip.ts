@@ -26,7 +26,7 @@ export const lookupIp = createAction({
   props: {
     ip: Property.ShortText({
       displayName: 'IP Address',
-      description: 'The public IPv4 or IPv6 address to look up, for example 8.8.8.8. Private addresses such as 192.168.1.1 are not found.',
+      description: 'The public IPv4 or IPv6 address to look up, for example 76.102.11.203. Private addresses such as 192.168.1.1 are not found.',
       required: true,
     }),
     sections: Property.StaticMultiSelectDropdown({
